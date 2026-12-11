@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vidējā ātruma kalkulators</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      width: 100%;
+      max-width: 360px;
+    }
+    h2 {
+      margin-top: 0;
+      color: #1a202c;
+      font-size: 1.35rem;
+    }
+    .field {
+      margin-bottom: 1rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+      color: #4a5568;
+      font-size: 0.9rem;
+    }
+    input {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #cbd5e0;
+      border-radius: 6px;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    input:focus {
+      outline: none;
+      border-color: #3182ce;
+    }
+    button {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #3182ce;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+    button:hover {
+      background-color: #2b6cb0;
+    }
+    #rezultats {
+      margin-top: 1.25rem;
+      padding: 0.85rem;
+      border-radius: 6px;
+      background-color: #edf2f7;
+      font-weight: 600;
+      color: #1a202c;
+      text-align: center;
+      min-height: 1.4rem;
+    }
+    .kluda {
+      background-color: #fed7d7 !important;
+      color: #9b2c2c !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Vidējā ātruma aprēķins</h2>
+    
+    <div class="field">
+      <label for="distance">Distance, s (metros):</label>
+      <input type="number" id="distance" step="any" min="0" placeholder="Piemēram, 100">
+    </div>
+
+    <div class="field">
+      <label for="laiks">Laiks, t (sekundēs):</label>
+      <input type="number" id="laiks" step="any" min="0" placeholder="Piemēram, 9.58">
+    </div>
+
+    <button id="aprekinatBtn">Aprēķināt ātrumu</button>
+
+    <div id="rezultats">Ievadi datus un spied "Aprēķināt"</div>
+  </div>
+
+  <script>
+    const distanceInput = document.getElementById('distance');
+    const laiksInput = document.getElementById('laiks');
+    const aprekinatBtn = document.getElementById('aprekinatBtn');
+    const rezultatsDiv = document.getElementById('rezultats');
+
+    function aprekinatAtrumu() {
+      const s = parseFloat(distanceInput.value);
+      const t = parseFloat(laiksInput.value);
+
+      rezultatsDiv.classList.remove('kluda');
+
+      if (isNaN(s) || isNaN(t)) {
+        rezultatsDiv.textContent = 'Lūdzu, ievadi abus skaitļus!';
+        rezultatsDiv.classList.add('kluda');
+        return;
+      }
+
+      if (s < 0 || t <= 0) {
+        rezultatsDiv.textContent = 'Distancei jābūt ≥ 0, bet laikam > 0!';
+        rezultatsDiv.classList.add('kluda');
+        return;
+      }
+
+      const v = s / t;
+      const noapalotsAtrums = v.toFixed(2);
+
+      rezultatsDiv.textContent = `Vidējais ātrums: ${noapalotsAtrums} m/s`;
+    }
+
+    aprekinatBtn.addEventListener('click', aprekinatAtrumu);
+
+    // Ļauj aprēķināt arī nospiežot Enter taustiņu
+    [distanceInput, laiksInput].forEach(input => {
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          aprekinatAtrumu();
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
